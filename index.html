@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search for movies, ratings, genres and details with MovieHub.">
+    <title>MovieHub | Discover Movies</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-[#070707] text-gray-200">
+
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-10">
+
+            <a href="index.html" class="flex items-center gap-2" aria-label="MovieHub home">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    width="23"
+                    height="23"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#dc2626"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <path d="m12.296 3.464 3.02 3.956"/>
+                    <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/>
+                    <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <path d="m6.18 5.276 3.1 3.899"/>
+                </svg>
+
+                <h1 class="font-bold tracking-wide">
+                    <span class="text-white">Movie</span>
+                    <span class="text-red-600">Hub</span>
+                </h1>
+            </a>
+
+            <span class="hidden text-xs uppercase tracking-[0.25em] text-gray-500 sm:block">
+                Find your next watch
+            </span>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="relative isolate overflow-hidden border-b border-white/10">
+
+            <div class="absolute inset-0 -z-20 bg-[radial-gradient(circle_at_78%_25%,rgba(185,28,28,0.35),transparent_32%),linear-gradient(120deg,#070707_18%,#180707_62%,#080808)]"></div>
+
+            <div class="absolute -right-24 top-10 -z-10 h-72 w-72 rounded-full bg-red-700/20 blur-3xl"></div>
+
+            <div class="mx-auto flex min-h-[470px] max-w-7xl items-center px-5 py-20 sm:min-h-[520px] lg:px-10">
+
+                <div class="max-w-3xl">
+
+                    <p class="mb-4 text-xs font-semibold uppercase tracking-[0.35em] text-red-500">
+                        Cinema, in one place
+                    </p>
+
+                    <h2 class="text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+                        Discover your next
+                        <span class="text-red-600">favourite movie.</span>
+                    </h2>
+
+                    <p class="mt-6 max-w-2xl text-base leading-7 text-gray-400 sm:text-lg">
+                        Search movies, check ratings and explore the details before you decide what to watch tonight.
+                    </p>
+
+                    <form class="mt-8 flex w-full max-w-2xl items-center overflow-hidden rounded-xl border border-white/20 bg-black/60 p-1 shadow-2xl shadow-black/40 focus-within:border-red-600/70">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                            class="ml-3 mr-2 shrink-0 text-gray-400"
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <path d="m21 21-4.34-4.34"/>
+                            <circle cx="11" cy="11" r="8"/>
+                        </svg>
+
+                        <input
+                            type="search"
+                            aria-label="Search movies"
+                            placeholder="Search for a movie..."
+                            class="min-w-0 flex-1 bg-transparent px-2 py-3 text-sm text-white outline-none placeholder:text-gray-500 sm:text-base"
+                        >
+
+                        <button
+                            type="submit"
+                            class="rounded-lg bg-red-600 px-5 py-3 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-red-700 sm:px-7"
+                        >
+                            Search
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="mx-auto max-w-7xl px-5 py-10 lg:px-10">
+
+            <div class="mb-5 flex items-center justify-between">
+
+                <h2
+                    id="resultsTitle"
+                    class="border-l-4 border-red-600 pl-3 text-sm font-bold uppercase tracking-[0.2em] text-white"
+                >
+                    You can watch
+                </h2>
+
+                <span id="resultCount" class="text-xs text-gray-500"></span>
+
+            </div>
+
+            <div class="movies grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+            <div class="mt-8 flex justify-center">
+
+                <button
+                    id="loadbtn"
+                    class="hidden rounded-lg border border-red-600/60 bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    Load more movies
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
